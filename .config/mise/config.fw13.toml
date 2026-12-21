@@ -22,9 +22,11 @@ source = "~/Code/dotfiles/etc/UPower/UPower.conf.d/90-critical-battery.conf"
 mode = "0644"
 notify = ["upower"]
 
-# Reloads the mt7925e Wi-Fi driver around sleep; it only runs then.
+# Reloads the mt7925e Wi-Fi driver around sleep. Keep "running": stopping it
+# runs ExecStop (modprobe -r mt7925e) and drops Wi-Fi; starting it only loads
+# the driver, which is already loaded.
 [bootstrap.services.wifi-suspend-fix]
-state = "stopped"
+state = "running"
 enabled = true
 
 # UPower runs through D-Bus activation; declared so the battery drop-in can restart it.
