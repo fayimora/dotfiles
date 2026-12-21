@@ -1,0 +1,130 @@
+# Omarchy machines: packages beyond Omarchy's own, desktop config, services.
+
+[bootstrap.packages]
+"aur:ai-usagebar-bin" = "latest"
+"aur:iptvnator-bin" = "latest"
+"aur:losslesscut-bin" = "latest"
+"aur:maplemono-nf-unhinted" = "latest"
+"aur:ntfysh-bin" = "latest"
+"aur:sesh-bin" = "latest"
+"aur:snitch-bin" = "latest"
+"aur:tpack-bin" = "latest"
+"pacman:nfs-utils" = "latest"
+"pacman:7zip" = "latest"
+"pacman:alacritty" = "latest"
+"pacman:clang" = "latest"
+"pacman:discord" = "latest"
+"pacman:fwupd" = "latest"
+"pacman:git-delta" = "latest"
+"pacman:github-cli" = "latest"
+"pacman:go-task" = "latest"
+"pacman:httpie" = "latest"
+"pacman:hyprshot" = "latest"
+"pacman:kdenlive" = "latest"
+"pacman:kitty" = "latest"
+"pacman:lazydocker" = "latest"
+"pacman:libqalculate" = "latest"
+"pacman:llvm" = "latest"
+"pacman:lnav" = "latest"
+"pacman:moonlight-qt" = "latest"
+"pacman:mpv" = "latest"
+"pacman:neovim" = "latest"
+"pacman:nextcloud-client" = "latest"
+"pacman:noto-fonts-cjk" = "latest"
+"pacman:noto-fonts-extra" = "latest"
+"pacman:obs-studio" = "latest"
+"pacman:pgcli" = "latest"
+"pacman:rustdesk" = "latest"
+"pacman:signal-desktop" = "latest"
+"pacman:tailscale" = "latest"
+"pacman:telegram-desktop" = "latest"
+"pacman:trash-cli" = "latest"
+"pacman:ttf-cascadia-mono-nerd" = "latest"
+"pacman:udiskie" = "latest"
+"pacman:wget" = "latest"
+"pacman:wl-clip-persist" = "latest"
+"pacman:xclip" = "latest"
+"pacman:xmlstarlet" = "latest"
+"pacman:xorg-xsetroot" = "latest"
+"pacman:xournalpp" = "latest"
+"pacman:yazi" = "latest"
+"pacman:yq" = "latest"
+"pacman:zed" = "latest"
+"pacman:zsh" = "latest"
+"pacman:1password" = "latest"   # Omarchy repository
+"pacman:1password-cli" = "latest"   # Omarchy repository
+"pacman:brave-bin" = "latest"   # Omarchy repository
+"pacman:chromium" = "latest"   # Omarchy repository
+"pacman:claude-code" = "latest"   # Omarchy repository
+"pacman:firefox" = "latest"   # Omarchy repository
+"pacman:flea" = "latest"   # Omarchy repository
+"pacman:ghostty" = "latest"   # Omarchy repository
+"pacman:github-copilot-cli" = "latest"   # Omarchy repository
+"pacman:grok-bot" = "latest"   # Omarchy repository
+"pacman:hermes-desktop" = "latest"   # Omarchy repository
+"pacman:nordvpn-bin" = "latest"   # Omarchy repository
+"pacman:oh-my-pi" = "latest"   # Omarchy repository
+"pacman:openai-codex" = "latest"   # Omarchy repository
+"pacman:openai-codex-desktop" = "latest"   # Omarchy repository
+"pacman:opencode" = "latest"   # Omarchy repository
+"pacman:owe-lockfeed" = "latest"   # Omarchy repository
+"pacman:slack-desktop" = "latest"   # Omarchy repository
+"pacman:spotify" = "latest"   # Omarchy repository
+"pacman:strata" = "latest"   # Omarchy repository
+"pacman:ttf-ia-writer" = "latest"   # Omarchy repository
+"pacman:typora" = "latest"   # Omarchy repository
+"pacman:visual-studio-code-bin" = "latest"   # Omarchy repository
+"pacman:walker" = "latest"   # Omarchy repository
+"pacman:tokei" = { state = "absent" }   # tokei comes from mise
+
+[bootstrap.user]
+login_shell = "zsh"   # a fresh Omarchy install starts with bash
+
+[bootstrap.groups.nordvpn]
+
+[bootstrap.users.fayi]
+group = "fayi"
+groups = ["nordvpn"]
+
+[bootstrap.services.nordvpnd]
+state = "running"
+enabled = true
+
+[bootstrap.services.tailscaled]
+state = "running"
+enabled = true
+
+[bootstrap.repos]
+"~/.config/omarchy/plugins/akitaonrails.ai-usagebar" = { url = "https://github.com/akitaonrails/ai-usagebar.git" }
+"~/.config/omarchy/plugins/jankeesvw.herdr" = { url = "https://github.com/jankeesvw/omarchy-herdr.git" }
+"~/.config/omarchy/plugins/omamail" = { url = "https://github.com/huacnlee/omamail.git" }
+"~/.config/omarchy/plugins/typecraft.omacast" = { url = "https://github.com/typecraft-dev/oma-cast" }
+"~/.config/omarchy/plugins/io.github.kristoferlund.webcam" = { url = "https://github.com/kristoferlund/omarchy-webcam.git" }
+
+[dotfiles]
+"~/.config/foot" = {}
+"~/.config/ntfy/client.yml" = {}
+"~/.config/hypr/hyprland.lua" = {}
+"~/.config/hypr/bindings.lua" = {}
+"~/.config/hypr/input.lua" = {}
+"~/.config/hypr/looknfeel.lua" = {}
+"~/.config/hypr/autostart.lua" = {}
+"~/.config/hypr/windows.lua" = {}
+"~/.config/uwsm/default" = {}
+"~/.config/uwsm/env.d/capture" = {}
+"~/.config/omarchy/defaults/agent" = {}
+"~/.config/omarchy/shell.toml" = {}
+"~/.config/omarchy/themed/omp.json.tpl" = {}
+"~/.config/omarchy/hooks/theme-set.d/omp-tern" = {}
+"~/.config/omarchy/hooks/theme-set.d/10-owe-sync" = { source = "/usr/share/owe/10-owe-sync" }
+
+[bootstrap.linux.systemd.units.ntfy-client]
+description = "ntfy client"
+after = ["graphical-session-pre.target", "network-online.target"]
+wants = ["network-online.target"]
+part_of = ["graphical-session.target"]
+exec_start_pre = ["/bin/sh -c 'until /usr/bin/curl --fail --silent --connect-timeout 3 --max-time 5 https://ntfy.fayi.network/v1/health >/dev/null; do /usr/bin/sleep 2; done'"]
+exec_start = "/usr/bin/ntfy subscribe --config %h/.config/ntfy/client.yml --from-config"
+restart = "on-failure"
+restart_sec = "5s"
+wanted_by = ["graphical-session.target"]
