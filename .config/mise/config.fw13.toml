@@ -27,6 +27,11 @@ notify = ["upower"]
 state = "stopped"
 enabled = true
 
+# UPower runs through D-Bus activation; declared so the battery drop-in can restart it.
+[bootstrap.services.upower]
+state = "running"
+enabled = false
+
 [bootstrap.services.fw-fanctrl]
 state = "running"
 enabled = true
