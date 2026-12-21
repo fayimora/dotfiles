@@ -14,7 +14,6 @@ dotfiles.root = "~/Code/dotfiles"
 "~/.local/bin" = { mode = "symlink-each" }
 
 [bootstrap.repos]
-"~/.tmux/plugins/tpm" = { url = "https://github.com/tmux-plugins/tpm" }
 "~/.oh-my-zsh" = { url = "https://github.com/ohmyzsh/ohmyzsh.git" }
 "~/.config/zsh/plugins/zsh-autosuggestions" = { url = "https://github.com/zsh-users/zsh-autosuggestions.git" }
 "~/.config/zsh/plugins/zsh-completions" = { url = "https://github.com/zsh-users/zsh-completions.git" }

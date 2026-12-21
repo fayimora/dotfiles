@@ -30,6 +30,7 @@ Then, once:
 - `omarchy-device-keyboard-toprow fnkeys`
 - create `~/.gitconfig.user` (name and email) and `~/.gitconfig-da` (work identity)
 - install tern and pair devices; arrange the bar
+- start tmux and press prefix + I so tpack installs the plugins
 
 ## Updates
 
