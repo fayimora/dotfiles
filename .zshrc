@@ -14,7 +14,7 @@ ZSH_CUSTOM="$HOME/.config/zsh"
 
 plugins=(1password direnv docker-compose docker dotenv git git-extras vi-mode zoxide starship)
 
-fpath=("$HOME/.oh-my-zsh/custom/completions" $fpath)
+fpath=("$ZSH_CUSTOM/completions" $fpath)
 
 source $ZSH/oh-my-zsh.sh
 
