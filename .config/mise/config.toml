@@ -1,0 +1,27 @@
+# Every machine.
+min_version = "2026.12.12"
+
+[settings]
+dotfiles.root = "~/Code/dotfiles"
+
+[dotfiles]
+"~/.zshrc" = {}
+"~/.config/zsh" = { mode = "symlink-each" }
+"~/.gitconfig" = {}
+"~/.tmux.conf" = {}
+"~/.config/nvim" = {}
+"~/.config/yazi" = {}
+"~/.local/bin" = { mode = "symlink-each" }
+
+[bootstrap.repos]
+"~/.tmux/plugins/tpm" = { url = "https://github.com/tmux-plugins/tpm" }
+"~/.oh-my-zsh" = { url = "https://github.com/ohmyzsh/ohmyzsh.git" }
+"~/.config/zsh/plugins/zsh-autosuggestions" = { url = "https://github.com/zsh-users/zsh-autosuggestions.git" }
+"~/.config/zsh/plugins/zsh-completions" = { url = "https://github.com/zsh-users/zsh-completions.git" }
+"~/.config/zsh/plugins/zsh-syntax-highlighting" = { url = "https://github.com/zsh-users/zsh-syntax-highlighting.git" }
+"~/.config/zsh/plugins/zsh-history-substring-search" = { url = "https://github.com/zsh-users/zsh-history-substring-search.git" }
+
+# Writes ~/.zprofile only: ~/.zshrc is deployed whole, and
+# ~/.config/zsh/mise.zsh activates mise for interactive shells.
+[bootstrap.mise_shell_activate]
+zsh = true

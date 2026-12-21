@@ -1,0 +1,7 @@
+# Committed. Each machine picks one set in its ignored miserc.local.toml,
+# written by `mise bootstrap -E <set> --save-env`.
+auto_env = true
+
+[env_sets]
+fw13 = ["workstation", "omarchy", "fw13"]
+forge = ["workstation", "omarchy", "forge"]

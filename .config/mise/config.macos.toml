@@ -1,0 +1,4 @@
+# macOS. Empty until the Mac is adopted: import Brew formulae with
+# `mise bootstrap packages import --manager brew`, add casks as brew-cask:
+# entries, link .config/aerospace, .config/sketchybar and .config/borders, and
+# port the .macos defaults you still want into [bootstrap.settings.macos.*].
