@@ -84,7 +84,8 @@ login_shell = "zsh"   # a fresh Omarchy install starts with bash
 
 [bootstrap.users.fayi]
 group = "fayi"
-groups = ["nordvpn"]
+# docker: what `omarchy setup security sudoless-docker` does. Root-equivalent.
+groups = ["nordvpn", "docker"]
 
 [bootstrap.services.nordvpnd]
 state = "running"
