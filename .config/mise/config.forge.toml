@@ -43,7 +43,7 @@ enabled = true
 
 [bootstrap.linux.systemd.units.bb]
 description = "bb Agentic IDE"
-working_directory = "~"
+working_directory = "%h"
 exec_start = "/usr/bin/mise exec -- bb-app --server-bind-host 127.0.0.1 --server-port 38886 --no-in-app-updates"
 restart = "on-failure"
 restart_sec = "5"
