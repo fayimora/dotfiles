@@ -13,6 +13,10 @@ Machine setup for my Omarchy machines (FW13 and Forge), managed with
 - `.config/hypr/` holds shared Hyprland files. Each machine links its own
   `hosts/<machine>.lua` as `~/.config/hypr/host.lua`.
 - `.ssh/hosts/` holds each machine's `~/.ssh/config`.
+- `.pi/packages.json` lists the pi packages every machine gets, with their
+  filters. Bootstrap adds any a machine lacks to `~/.pi/agent/settings.json`
+  and never changes entries already there; remove a package with `pi remove`
+  on each machine.
 
 ## New machine
 
