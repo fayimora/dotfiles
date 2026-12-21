@@ -1,3 +1,6 @@
+[flavor]
+dark = "tokyo-night"
+
 [git]
 unknown_sign   = "?"
 unstaged_sign  = "M"
