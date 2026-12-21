@@ -3,7 +3,6 @@
 
 [bootstrap.packages]
 "aur:circumflex" = "latest"
-"aur:dnslookup-git" = "latest"
 "aur:fabric-ai-bin" = "latest"
 "aur:fastmail" = "latest"
 "aur:jqp-bin" = "latest"
@@ -26,7 +25,6 @@
 "pacman:devin-cli" = "latest"   # Omarchy repository
 "pacman:grok-cli" = "latest"   # Omarchy repository
 "pacman:hunk" = "latest"   # Omarchy repository
-"pacman:opencode-desktop" = "latest"   # Omarchy repository
 "pacman:qwen-code" = "latest"   # Omarchy repository
 
 [bootstrap.files."/etc/sysctl.d/99-disable-ipv6.conf"]
