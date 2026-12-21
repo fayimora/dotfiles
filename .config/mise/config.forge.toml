@@ -68,3 +68,6 @@ restart_sec = "30"
 "~/.config/hypr/host.lua" = { source = "~/Code/dotfiles/.config/hypr/hosts/forge.lua" }
 "~/.ssh/config" = { source = "~/Code/dotfiles/.ssh/hosts/forge.config" }
 "~/.local/libexec/forge-memory.py" = {}
+# Hex dictation, on trial. Install it with `omarchy install dictation hex`,
+# which also makes it the dictation default. Seeded once; Hex owns it after.
+"~/.local/share/hex/settings.json" = { mode = "copy", permissions = "0600", create_if_missing = true }
