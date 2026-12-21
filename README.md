@@ -31,6 +31,7 @@ Then, once:
 - create `~/.gitconfig.user` (name and email) and `~/.gitconfig-da` (work identity)
 - install tern and pair devices; arrange the bar
 - start tmux and press prefix + I so tpack installs the plugins
+- optional: `omarchy setup security sudoless-docker` to use docker without sudo
 
 ## Updates
 
