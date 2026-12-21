@@ -1,0 +1,17 @@
+#!/bin/bash
+
+# Sync the omp.json rendered from ~/.config/omarchy/themed/omp.json.tpl into
+# omp's custom themes dir as "omarchy". omp and Tern (which reads omp's themes)
+# watch that file and restyle live.
+
+set -euo pipefail
+
+src="$HOME/.local/state/omarchy/current/theme/omp.json"
+dir="$HOME/.omp/agent/themes"
+
+[[ -f $src ]] || exit 0
+
+mkdir -p "$dir"
+tmp=$(mktemp "$dir/omarchy.json.XXXXXX")
+cp "$src" "$tmp"
+mv "$tmp" "$dir/omarchy.json"
