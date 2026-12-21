@@ -137,8 +137,6 @@ alias brewu='brew update && brew upgrade && brew cleanup && brew doctor'
 alias scli='scala-cli'
 
 # Start new tmux project
-alias new-project='source $DOTFILES/start-new-project.sh'
-alias sntp='source $DOTFILES/start-new-project.sh'
 alias tn='tmux new -A -s "$(basename "$PWD")"'
 alias ta='tmux attach'
 alias tl='tmux ls'

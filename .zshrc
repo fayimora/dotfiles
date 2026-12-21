@@ -10,7 +10,7 @@ export ZSH="$HOME/.oh-my-zsh"
 COMPLETION_WAITING_DOTS="true"
 # DISABLE_UNTRACKED_FILES_DIRTY="true"
 HIST_STAMPS="dd/mm/yyyy"
-ZSH_CUSTOM=$DOTFILES/zsh/custom/
+ZSH_CUSTOM="$HOME/.config/zsh"
 
 plugins=(1password direnv docker-compose docker dotenv git git-extras vi-mode zoxide starship)
 
@@ -45,10 +45,10 @@ fi
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
-source $DOTFILES/zsh/custom/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-source $DOTFILES/zsh/custom/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
-source $DOTFILES/zsh/custom/plugins/zsh-completions/zsh-completions.plugin.zsh
-source $DOTFILES/zsh/custom/plugins/zsh-history-substring-search/zsh-history-substring-search.plugin.zsh
+source $ZSH_CUSTOM/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+source $ZSH_CUSTOM/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+source $ZSH_CUSTOM/plugins/zsh-completions/zsh-completions.plugin.zsh
+source $ZSH_CUSTOM/plugins/zsh-history-substring-search/zsh-history-substring-search.plugin.zsh
 
 source <(fzf --zsh)
 
@@ -56,11 +56,9 @@ source <(fzf --zsh)
 eval "$(zoxide init --cmd cd zsh)"
 
 export PATH="$PATH:/home/fayi/.local/share/coursier/bin"
-. "$HOME/.cargo/env"
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
 [[ -n $TMUX ]] && export TERM="xterm-256color"
-
-eval "$(mise activate zsh)"
 
 # pnpm
 export PNPM_HOME="/home/fayi/.local/share/pnpm"
@@ -72,7 +70,7 @@ esac
 
 eval "$(direnv hook zsh)"
 
-eval "$(/usr/bin/try init ~/Code/tries)"
+[ -x /usr/bin/try ] && eval "$(/usr/bin/try init ~/Code/tries)"
 
 if [ -e /home/fayi/.nix-profile/etc/profile.d/nix.sh ]; then . /home/fayi/.nix-profile/etc/profile.d/nix.sh; fi # added by Nix installer
 
@@ -83,7 +81,7 @@ if [ -e /home/fayi/.nix-profile/etc/profile.d/nix.sh ]; then . /home/fayi/.nix-p
 # Added by splice-wallet-kernel DPM installer
 export PATH="/home/fayi/.dpm/bin:$PATH"
 
-. "$HOME/.local/bin/env"
+[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
 
 # Hermes Agent command
 case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac

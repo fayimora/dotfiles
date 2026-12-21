@@ -1,6 +1,3 @@
-# Load dotfiles binaries
-export PATH="$DOTFILES/bin:$PATH"
-
 # Load custom binaries
 export PATH="$HOME/bin:$PATH"
 
