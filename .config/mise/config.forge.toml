@@ -1,0 +1,70 @@
+# Forge: desktop with two 4K monitors. The SSH server comes from
+# `omarchy setup security sshd`, run once.
+
+[bootstrap.packages]
+"aur:circumflex" = "latest"
+"aur:dnslookup-git" = "latest"
+"aur:fabric-ai-bin" = "latest"
+"aur:fastmail" = "latest"
+"aur:jqp-bin" = "latest"
+"aur:lightcraft-bin" = "latest"
+"aur:omarchist-bin" = "latest"
+"aur:photocraft-bin" = "latest"
+"aur:rasdaemon" = "latest"
+"aur:sqlit" = "latest"
+"aur:stremio" = "latest"
+"pacman:caligula" = "latest"
+"pacman:freerdp" = "latest"
+"pacman:fx" = "latest"
+"pacman:handbrake" = "latest"
+"pacman:netscanner" = "latest"
+"pacman:ueberzugpp" = "latest"
+"pacman:yaak" = "latest"
+"pacman:amp-cli" = "latest"   # Omarchy repository
+"pacman:antigravity-cli" = "latest"   # Omarchy repository
+"pacman:cursor-cli" = "latest"   # Omarchy repository
+"pacman:devin-cli" = "latest"   # Omarchy repository
+"pacman:grok-cli" = "latest"   # Omarchy repository
+"pacman:hunk" = "latest"   # Omarchy repository
+"pacman:opencode-desktop" = "latest"   # Omarchy repository
+"pacman:qwen-code" = "latest"   # Omarchy repository
+
+[bootstrap.files."/etc/sysctl.d/99-disable-ipv6.conf"]
+source = "~/Code/dotfiles/etc/sysctl.d/99-disable-ipv6.conf"
+mode = "0644"
+
+[bootstrap.services.docker]
+state = "running"
+enabled = true
+
+[bootstrap.services.rasdaemon]
+state = "running"
+enabled = true
+
+[bootstrap.linux.systemd.units.bb]
+description = "bb Agentic IDE"
+working_directory = "~"
+exec_start = "/usr/bin/mise exec -- bb-app --server-bind-host 127.0.0.1 --server-port 38886 --no-in-app-updates"
+restart = "on-failure"
+restart_sec = "5"
+
+[bootstrap.linux.systemd.units.diagrams-http]
+description = "HTTP server for ~/.agent/diagrams"
+after = ["network.target"]
+exec_start_pre = ["/usr/bin/mkdir -p %h/.agent/diagrams"]
+exec_start = "/usr/bin/python3 -m http.server 8765 --directory %h/.agent/diagrams"
+restart = "on-failure"
+restart_sec = "5s"
+
+[bootstrap.linux.systemd.units.forge-memory]
+description = "Record memory pressure and top consumers"
+exec_start = "/usr/bin/python3 -I %h/.local/libexec/forge-memory.py"
+nice = 10
+no_new_privileges = true
+restart = "on-failure"
+restart_sec = "30"
+
+[dotfiles]
+"~/.config/hypr/host.lua" = { source = "~/Code/dotfiles/.config/hypr/hosts/forge.lua" }
+"~/.ssh/config" = { source = "~/Code/dotfiles/.ssh/hosts/forge.config" }
+"~/.local/libexec/forge-memory.py" = {}

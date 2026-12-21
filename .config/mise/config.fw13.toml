@@ -1,0 +1,53 @@
+# FW13: Framework Laptop 13. Fingerprint comes from
+# `omarchy setup security fingerprint`, run once.
+
+[bootstrap.packages]
+"aur:dnslookup-bin" = "latest"
+"aur:ectool" = "latest"
+"aur:framework-tool-tui" = "latest"
+"aur:fw-fanctrl-git" = "latest"
+"aur:hyprmon-bin" = "latest"
+"aur:opencode-desktop-bin" = "latest"
+"aur:tldx-bin" = "latest"
+"aur:ttf-ioskeley-mono-unhinted" = "latest"
+"pacman:restic" = "latest"
+"pacman:brave-origin-bin" = "latest"   # Omarchy repository
+
+[bootstrap.files."/etc/systemd/system/wifi-suspend-fix.service"]
+source = "~/Code/dotfiles/etc/systemd/system/wifi-suspend-fix.service"
+mode = "0644"
+
+[bootstrap.files."/etc/UPower/UPower.conf.d/90-critical-battery.conf"]
+source = "~/Code/dotfiles/etc/UPower/UPower.conf.d/90-critical-battery.conf"
+mode = "0644"
+notify = ["upower"]
+
+# Reloads the mt7925e Wi-Fi driver around sleep; it only runs then.
+[bootstrap.services.wifi-suspend-fix]
+state = "stopped"
+enabled = true
+
+[bootstrap.services.fw-fanctrl]
+state = "running"
+enabled = true
+
+[dotfiles]
+"~/.config/hypr/host.lua" = { source = "~/Code/dotfiles/.config/hypr/hosts/fw13.lua" }
+"~/.ssh/config" = { source = "~/Code/dotfiles/.ssh/hosts/fw13.config" }
+"~/.config/omarchy/plugins/fayi.battery" = {}
+
+# Leftovers on FW13. Each entry deletes the file or link if it exists.
+"~/.config/hypr/autopins.conf" = { mode = "absent" }
+"~/.config/hypr/autostart.conf" = { mode = "absent" }
+"~/.config/hypr/bindings.conf" = { mode = "absent" }
+"~/.config/hypr/bindings.conf.bak" = { mode = "absent" }
+"~/.config/hypr/envs.conf" = { mode = "absent" }
+"~/.config/hypr/hypridle.conf" = { mode = "absent" }
+"~/.config/hypr/hyprlock.conf" = { mode = "absent" }
+"~/.config/hypr/strata-keybind-backup-sszwdF" = { mode = "absent" }
+"~/.local/bin/omarchy-display-monitor" = { mode = "absent" }
+"~/.local/bin/omarchy-display-pick" = { mode = "absent" }
+"~/.local/bin/omarchy-display-terminal" = { mode = "absent" }
+"~/.config/systemd/user/ntfy-client.service" = { mode = "absent" }
+"~/.config/systemd/user/tmux.service" = { mode = "absent" }
+"~/.config/systemd/user/voxtype.service" = { mode = "absent" }
