@@ -1,54 +1,109 @@
 # dotfiles
 
-Machine setup for my Omarchy machines (FW13 and Forge), managed with
-[mise bootstrap](https://mise.jdx.dev/bootstrap.html). The repository mirrors
-`$HOME`: each file sits at the path it deploys to, and `etc/` mirrors `/etc`.
+Config, packages and services for my [Omarchy](https://omarchy.org) machines, applied with [mise bootstrap](https://mise.jdx.dev/bootstrap.html).
+
+| Machine | Hardware | Env set |
+| --- | --- | --- |
+| FW13 | Framework Laptop 13 | `fw13` |
+| Forge | Desktop with two 4K monitors | `forge` |
 
 ## Layout
 
-- `.config/mise/` is the global mise config on every machine. `config.toml`
-  applies everywhere; `config.workstation.toml`, `config.omarchy.toml` and the
-  host files (`config.fw13.toml`, `config.forge.toml`) load through the env sets
-  in `miserc.toml`.
-- `.config/hypr/` holds shared Hyprland files. Each machine links its own
-  `hosts/<machine>.lua` as `~/.config/hypr/host.lua`.
-- `.ssh/hosts/` holds each machine's `~/.ssh/config`.
-- `.pi/settings-seed.json` is the starting set of pi packages for a new machine,
-  plus the extensions that start disabled.
-  After that, use `pi install` and `pi remove` on each machine.
+The repository mirrors `$HOME`, so `.config/nvim` here becomes `~/.config/nvim`. mise links most files into place, so an edit in `~/Code/dotfiles` changes the live config. Files under `etc/` are copied to `/etc`.
 
-## New machine
+| Path | Contents |
+| --- | --- |
+| `.config/mise/config.toml` | The zsh, Git, tmux, Neovim and Yazi config every machine gets |
+| `.config/mise/config.workstation.toml` | Languages, CLIs and terminal config |
+| `.config/mise/config.omarchy.toml` | Packages, desktop config and services shared by the Omarchy machines |
+| `.config/mise/config.<machine>.toml` | Packages, services and `/etc` files for one machine |
+| `.config/mise/miserc.toml` | The env sets, which choose the config files each machine loads |
+| `.config/hypr/hosts/` | Monitors and input settings per machine, linked as `~/.config/hypr/host.lua` |
+| `.ssh/hosts/` | The SSH client config for each machine, linked as `~/.ssh/config` |
+| `.pi/settings-seed.json` | The pi packages a new machine starts with |
 
-Install Omarchy as user `fayi`, set the hostname (`omarchy setup hostname`), run
-`omarchy update` and reboot. The repository is private, so sign in to GitHub first:
+The configs for AeroSpace, SketchyBar and JankyBorders are for macOS. No machine deploys them yet.
+
+## Set up a new machine
+
+These steps set up Forge. For FW13, replace `forge` with `fw13`.
+
+1. Install Omarchy with the username `fayi`.
+
+2. Set the hostname, update, then reboot.
+
+   ```sh
+   omarchy setup hostname forge
+   omarchy update
+   ```
+
+3. Sign in to GitHub. This repository is private, so Git needs your login to clone it.
+
+   ```sh
+   sudo pacman -S --needed github-cli
+   gh auth login --git-protocol https --web
+   ```
+
+4. Clone the repository and preview the changes. On Forge, expect a warning that the `rasdaemon` unit is missing, because its package isn't installed yet.
+
+   ```sh
+   git clone https://github.com/fayimora/dotfiles.git ~/Code/dotfiles
+
+   mise bootstrap --from https://github.com/fayimora/dotfiles.git \
+     --from-dir ~/Code/dotfiles --config-dir .config/mise \
+     -E forge --save-env --force-dotfiles --dry-run
+   ```
+
+   `--force-dotfiles` overwrites existing config files without a backup. On a new machine those are Omarchy's defaults. On a machine you already use, back up your config first.
+
+5. Run the same `mise bootstrap` command without `--dry-run`. If it stops with an error, fix the cause and run it again.
+
+6. Log out and back in, then check that nothing is left to apply. The last line should show 0 to create, update or remove.
+
+   ```sh
+   mise bootstrap plan
+   ```
+
+### Finish by hand
+
+mise doesn't manage these. Do each one once.
+
+1. Create `~/.gitconfig.user` with your name and email, and `~/.gitconfig-da` with your work identity.
+2. Set the default apps and make the top row send F-keys.
+
+   ```sh
+   omarchy default terminal ghostty
+   omarchy default browser brave
+   omarchy-device-keyboard-toprow fnkeys
+   ```
+
+3. Connect to Tailscale with `sudo tailscale up`.
+4. On Forge, run `omarchy setup security sshd`. On FW13, run `omarchy setup security fingerprint`.
+5. Install Tern and pair your devices.
+6. Open tmux and press prefix + I to install its plugins.
+7. Arrange the bar. Its layout isn't in this repository.
+
+## Make changes
+
+Edit the files in `~/Code/dotfiles`. To add a package, tool or new config file, add it to the matching file in `.config/mise/`, then preview and apply.
 
 ```sh
-sudo pacman -S --needed github-cli
-gh auth login --git-protocol https --web
-git clone https://github.com/fayimora/dotfiles.git ~/Code/dotfiles
-mise bootstrap --from https://github.com/fayimora/dotfiles.git \
-  --from-dir ~/Code/dotfiles --config-dir .config/mise \
-  -E forge --save-env --force-dotfiles --dry-run
-# the same command without --dry-run applies it
+mise bootstrap --dry-run
+mise bootstrap
 ```
 
-`--force-dotfiles` replaces the config files Omarchy just created. Use it for this
-first run only. Log out and back in when it finishes.
+Removing a package from the config doesn't uninstall it. Uninstall it on each machine with `pacman -Rns`.
 
-Then, once:
+Commit subjects are one line in the form `area: summary`, such as `hypr: share consume/expel bindings`.
 
-- `omarchy setup security sshd` (Forge) or `omarchy setup security fingerprint` (FW13)
-- `omarchy-device-keyboard-toprow fnkeys`
-- `omarchy default terminal ghostty` and `omarchy default browser brave`
-- create `~/.gitconfig.user` (name and email) and `~/.gitconfig-da` (work identity)
-- install tern and pair devices; arrange the bar
-- start tmux and press prefix + I so tpack installs the plugins
+## Update a machine
 
-## Updates
+Pull the latest commit, preview, then apply.
 
 ```sh
-mise bootstrap --update --dry-run
-mise bootstrap --update
+git -C ~/Code/dotfiles pull
+mise bootstrap --dry-run
+mise bootstrap
 ```
 
-Commit subjects use `area: summary`, such as `hypr: share consume/expel bindings`.
+Omarchy updates can edit linked files, which changes this checkout. After `omarchy update`, run `git status` here and commit or revert what it changed.
