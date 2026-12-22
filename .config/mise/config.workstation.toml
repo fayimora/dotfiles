@@ -55,9 +55,5 @@ viteplus = "latest"
 "~/.config/herdr/config.toml" = {}
 "~/.config/lazygit" = {}
 "~/.pi/agent" = { mode = "symlink-each" }
-
-# Pi packages every machine shares, listed in .pi/packages.json with their
-# filters. Adds the ones a machine lacks; pi installs them on its next start.
-[bootstrap.hooks.post-dotfiles]
-description = "Add the shared pi packages to ~/.pi/agent/settings.json"
-run = "python3 -I ~/.local/bin/pi-sync-packages"
+# Starting pi packages for a new machine; ignored once pi has its own list.
+"~/.pi/agent/settings.json/packages" = { source = "~/Code/dotfiles/.pi/packages.json", merge = "missing" }
