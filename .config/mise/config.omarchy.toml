@@ -95,7 +95,6 @@ enabled = true
 "~/.config/omarchy/plugins/io.github.kristoferlund.webcam" = { url = "https://github.com/kristoferlund/omarchy-webcam.git" }
 
 [dotfiles]
-"~/.config/foot" = {}
 "~/.config/ntfy/client.yml" = {}
 "~/.config/hypr/hyprland.lua" = {}
 "~/.config/hypr/bindings.lua" = {}

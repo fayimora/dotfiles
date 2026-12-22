@@ -31,6 +31,7 @@ Then, once:
 
 - `omarchy setup security sshd` (Forge) or `omarchy setup security fingerprint` (FW13)
 - `omarchy-device-keyboard-toprow fnkeys`
+- `omarchy default terminal ghostty` and `omarchy default browser brave`
 - create `~/.gitconfig.user` (name and email) and `~/.gitconfig-da` (work identity)
 - install tern and pair devices; arrange the bar
 - start tmux and press prefix + I so tpack installs the plugins
