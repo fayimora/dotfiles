@@ -2,19 +2,19 @@
 
 [bootstrap.packages]
 "aur:ai-usagebar-bin" = "latest"
+"aur:dnslookup-bin" = "latest"
 "aur:iptvnator-bin" = "latest"
+"aur:jqp-bin" = "latest"
 "aur:losslesscut-bin" = "latest"
 "aur:maplemono-nf-unhinted" = "latest"
 "aur:ntfysh-bin" = "latest"
 "aur:sesh-bin" = "latest"
 "aur:snitch-bin" = "latest"
+"aur:tldx-bin" = "latest"
 "aur:tpack-bin" = "latest"
-"aur:dnslookup-bin" = "latest"
-"pacman:nfs-utils" = "latest"
 "pacman:7zip" = "latest"
 "pacman:clang" = "latest"
 "pacman:discord" = "latest"
-"pacman:fwupd" = "latest"
 "pacman:git-delta" = "latest"
 "pacman:github-cli" = "latest"
 "pacman:go-task" = "latest"
@@ -28,11 +28,11 @@
 "pacman:mpv" = "latest"
 "pacman:neovim" = "latest"
 "pacman:nextcloud-client" = "latest"
+"pacman:nfs-utils" = "latest"
 "pacman:noto-fonts-cjk" = "latest"
 "pacman:noto-fonts-extra" = "latest"
 "pacman:obs-studio" = "latest"
 "pacman:pgcli" = "latest"
-"pacman:rustdesk" = "latest"
 "pacman:signal-desktop" = "latest"
 "pacman:tailscale" = "latest"
 "pacman:telegram-desktop" = "latest"
@@ -46,15 +46,22 @@
 "pacman:zsh" = "latest"
 "pacman:1password" = "latest"   # Omarchy repository
 "pacman:1password-cli" = "latest"   # Omarchy repository
+"pacman:amp-cli" = "latest"   # Omarchy repository
+"pacman:antigravity-cli" = "latest"   # Omarchy repository
 "pacman:brave-bin" = "latest"   # Omarchy repository
+"pacman:brave-origin-bin" = "latest"   # Omarchy repository
 "pacman:chromium" = "latest"   # Omarchy repository
 "pacman:claude-code" = "latest"   # Omarchy repository
+"pacman:cursor-cli" = "latest"   # Omarchy repository
+"pacman:devin-cli" = "latest"   # Omarchy repository
 "pacman:firefox" = "latest"   # Omarchy repository
 "pacman:flea" = "latest"   # Omarchy repository
 "pacman:ghostty" = "latest"   # Omarchy repository
 "pacman:github-copilot-cli" = "latest"   # Omarchy repository
 "pacman:grok-bot" = "latest"   # Omarchy repository
+"pacman:grok-cli" = "latest"   # Omarchy repository
 "pacman:hermes-desktop" = "latest"   # Omarchy repository
+"pacman:hunk" = "latest"   # Omarchy repository
 "pacman:nordvpn-bin" = "latest"   # Omarchy repository
 "pacman:oh-my-pi" = "latest"   # Omarchy repository
 "pacman:openai-codex" = "latest"   # Omarchy repository
@@ -62,10 +69,10 @@
 "pacman:opencode" = "latest"   # Omarchy repository
 "pacman:opencode-desktop" = "latest"   # Omarchy repository
 "pacman:owe-lockfeed" = "latest"   # Omarchy repository
+"pacman:qwen-code" = "latest"   # Omarchy repository
 "pacman:slack-desktop" = "latest"   # Omarchy repository
 "pacman:spotify" = "latest"   # Omarchy repository
 "pacman:strata" = "latest"   # Omarchy repository
-"pacman:typora" = "latest"   # Omarchy repository
 "pacman:visual-studio-code-bin" = "latest"   # Omarchy repository
 "pacman:tokei" = { state = "absent" }   # tokei comes from mise
 

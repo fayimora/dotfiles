@@ -41,14 +41,11 @@ viteplus = "latest"
 "go:github.com/yutat23/lsoff" = "latest"
 "npm:@brianlovin/hn-cli" = "latest"
 "npm:@dokploy/cli" = "latest"
-"npm:@opencode-ai/cli" = "next"
 "npm:@opencode/browse" = "latest"
 "npm:@steipete/summarize" = "latest"
 "npm:bb-app" = "latest"
 "npm:chrome-devtools-mcp" = "latest"
 "npm:defuddle" = "latest"
-"npm:effect-solutions" = "latest"
-"npm:glimpseui" = "latest"
 
 [dotfiles]
 "~/.config/ghostty" = {}

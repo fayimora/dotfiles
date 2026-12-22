@@ -6,10 +6,7 @@
 "aur:framework-tool-tui" = "latest"
 "aur:fw-fanctrl-git" = "latest"
 "aur:hyprmon-bin" = "latest"
-"aur:tldx-bin" = "latest"
-"aur:ttf-ioskeley-mono-unhinted" = "latest"
-"pacman:restic" = "latest"
-"pacman:brave-origin-bin" = "latest"   # Omarchy repository
+"pacman:fwupd" = "latest"
 
 [bootstrap.files."/etc/systemd/system/wifi-suspend-fix.service"]
 source = "~/Code/dotfiles/etc/systemd/system/wifi-suspend-fix.service"

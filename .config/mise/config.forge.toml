@@ -2,30 +2,17 @@
 # `omarchy setup security sshd`, run once.
 
 [bootstrap.packages]
-"aur:circumflex" = "latest"
-"aur:fabric-ai-bin" = "latest"
 "aur:fastmail" = "latest"
-"aur:jqp-bin" = "latest"
 "aur:lightcraft-bin" = "latest"
 "aur:omarchist-bin" = "latest"
 "aur:photocraft-bin" = "latest"
 "aur:rasdaemon" = "latest"
 "aur:sqlit" = "latest"
-"aur:stremio" = "latest"
 "pacman:caligula" = "latest"
 "pacman:freerdp" = "latest"
-"pacman:fx" = "latest"
-"pacman:handbrake" = "latest"
 "pacman:netscanner" = "latest"
 "pacman:ueberzugpp" = "latest"
 "pacman:yaak" = "latest"
-"pacman:amp-cli" = "latest"   # Omarchy repository
-"pacman:antigravity-cli" = "latest"   # Omarchy repository
-"pacman:cursor-cli" = "latest"   # Omarchy repository
-"pacman:devin-cli" = "latest"   # Omarchy repository
-"pacman:grok-cli" = "latest"   # Omarchy repository
-"pacman:hunk" = "latest"   # Omarchy repository
-"pacman:qwen-code" = "latest"   # Omarchy repository
 
 [bootstrap.files."/etc/sysctl.d/99-disable-ipv6.conf"]
 source = "~/Code/dotfiles/etc/sysctl.d/99-disable-ipv6.conf"
