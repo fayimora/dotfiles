@@ -75,7 +75,13 @@ mise doesn't manage these. Do each one once.
 5. On Forge, run `omarchy setup security sshd`. On FW13, run `omarchy setup security fingerprint`.
 6. Install Tern and pair your devices.
 7. Open tmux and press prefix + I to install its plugins.
-8. Arrange the bar. Its layout isn't in this repository.
+8. Turn on Omacast. Super + Space does nothing until you do, because the shared bindings point it there.
+
+   ```sh
+   omarchy plugin enable typecraft.omacast
+   ```
+
+9. Enable the other bar plugins you want with `omarchy plugin enable <id>`, then arrange the bar. `omarchy plugin list` shows the ids. The bar layout isn't in this repository.
 
 ## Make changes
 
