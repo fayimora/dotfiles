@@ -63,12 +63,14 @@ mise doesn't manage these. Do each one once.
 
 1. Create `~/.gitconfig.user` with your name and email, and `~/.gitconfig-da` with your work identity.
 2. Sign in to GitHub with `gh auth login --git-protocol https --web`, so you can push changes.
-3. Set the default apps.
+3. Set the default apps and theme.
 
    ```sh
    omarchy default terminal ghostty
    omarchy default browser brave
    ```
+
+   Pick a theme with `omarchy theme set "Forest Night"`.
 
    If the top row of an Apple-style keyboard sends media keys instead of F1 to F12, run `omarchy-device-keyboard-toprow fnkeys`.
 
@@ -97,6 +99,12 @@ mise bootstrap
 ```
 
 Removing a package from the config doesn't uninstall it. Uninstall it on each machine with `pacman -Rns`.
+
+To add an Omarchy theme from GitHub, add its repository under `[bootstrap.repos]` in `config.omarchy.toml`. Omarchy names a theme after its folder, so drop `omarchy-` and `-theme` from the repository name.
+
+```toml
+"~/.config/omarchy/themes/forest-night" = { url = "https://github.com/ForrestKnight/omarchy-forest-night-theme.git" }
+```
 
 Commit subjects are one line in the form `area: summary`, such as `hypr: share consume/expel bindings`.
 

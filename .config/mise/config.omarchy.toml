@@ -96,6 +96,7 @@ enabled = true
 "~/.config/omarchy/plugins/omamail" = { url = "https://github.com/huacnlee/omamail.git" }
 "~/.config/omarchy/plugins/typecraft.omacast" = { url = "https://github.com/typecraft-dev/oma-cast" }
 "~/.config/omarchy/plugins/io.github.kristoferlund.webcam" = { url = "https://github.com/kristoferlund/omarchy-webcam.git" }
+"~/.config/omarchy/themes/forest-night" = { url = "https://github.com/ForrestKnight/omarchy-forest-night-theme.git" }
 
 [dotfiles]
 "~/.config/ntfy/client.yml" = {}
