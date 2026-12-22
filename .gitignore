@@ -1,2 +1,5 @@
 # Machine-local mise config: miserc.local.toml, config.local.toml
 .config/mise/*.local.toml
+
+# Lazy writes its own lock file on each machine.
+.config/nvim/lazy-lock.json
