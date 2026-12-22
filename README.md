@@ -78,8 +78,11 @@ mise doesn't manage these. Do each one once.
 8. Turn on Omacast. Super + Space does nothing until you do, because the shared bindings point it there.
 
    ```sh
-   omarchy plugin enable typecraft.omacast
+   ~/.config/omarchy/plugins/typecraft.omacast/bin/omacast install
+   omacast doctor
    ```
+
+   Skip `omacast setup hyprland`. It edits `hyprland.lua` in this repository to add a second shortcut.
 
 9. Enable the other bar plugins you want with `omarchy plugin enable <id>`, then arrange the bar. `omarchy plugin list` shows the ids. The bar layout isn't in this repository.
 
