@@ -1,5 +1,5 @@
-# Forge: desktop with one 32-inch 4K monitor. The SSH server comes from
-# `omarchy setup security sshd`, run once.
+# Forge: desktop with one 32-inch 4K monitor. Incoming SSH uses
+# Tailscale SSH: `sudo tailscale set --ssh`, run once.
 
 [bootstrap.packages]
 "aur:fastmail" = "latest"
