@@ -4,30 +4,6 @@
     "npm:pi-notify",
     "npm:pi-session-auto-rename",
     {
-      "source": "npm:pi-subagents",
-      "extensions": [
-        "+notify.ts",
-        "-src/extension/index.ts",
-        "-index.ts",
-        "-index.js",
-        "-bundle/index.js"
-      ],
-      "skills": [
-        "-skills/council-mode/SKILL.md",
-        "-skills/pi-subagents/SKILL.md"
-      ],
-      "prompts": [
-        "-prompts/parallel-context-build.md",
-        "-prompts/parallel-handoff-plan.md",
-        "-prompts/council.md",
-        "-prompts/gather-context-and-clarify.md",
-        "-prompts/parallel-cleanup.md",
-        "-prompts/parallel-research.md",
-        "-prompts/parallel-review.md",
-        "-prompts/review-loop.md"
-      ]
-    },
-    {
       "source": "npm:pi-powerline-footer",
       "extensions": [
         "+index.ts"
