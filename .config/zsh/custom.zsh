@@ -1,2 +1,2 @@
 export NX_PARALLEL=7
-export PLANNOTATOR_URL_HOST=forge
+export PLANNOTATOR_URL_HOST=auto
