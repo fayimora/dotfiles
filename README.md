@@ -63,13 +63,14 @@ mise doesn't manage these. Do each one once.
 
 1. Create `~/.gitconfig.user` with your name and email, and `~/.gitconfig-da` with your work identity.
 2. Sign in to GitHub with `gh auth login --git-protocol https --web`, so you can push changes.
-3. Set the default apps and make the top row send F-keys.
+3. Set the default apps.
 
    ```sh
    omarchy default terminal ghostty
    omarchy default browser brave
-   omarchy-device-keyboard-toprow fnkeys
    ```
+
+   If the top row of an Apple-style keyboard sends media keys instead of F1 to F12, run `omarchy-device-keyboard-toprow fnkeys`.
 
 4. Connect to Tailscale with `sudo tailscale up`.
 5. On Forge, run `sudo tailscale set --ssh` so other machines on Tailscale can connect. On FW13, run `omarchy setup security fingerprint`.
