@@ -1,0 +1,71 @@
+{
+  "theme": "System",
+  "theme_dark": "omarchy",
+  "theme_light": "omarchy",
+  "copy_on_select": true,
+  "cursor": {
+    "programs": true,
+    "smooth_blink": true,
+    "trail": "warp",
+    "pulse": "ripple"
+  },
+  "reduce_motion": "off",
+  "ripples": "full",
+  "layout": "Studio",
+  "font_size": 14,
+  "ui_font_size": 14,
+  "font_family": "Maple Mono NF",
+  "ui_font": "Maple Mono NF",
+  "code_font": "Maple Mono NF",
+  "agent_command": "pi",
+  "tabs": "Vertical",
+  "tmux_status": false,
+  "material": "Solid",
+  "opacity": 100,
+  "density": "Islands",
+  "surface_tab_width": 2,
+  "prompt_style": "starship",
+  "start_folder": "~/Code/",
+  "new_blocks": "Ask",
+  "snap_text": true,
+  "frame_rate": "120",
+  "frames_queued": 1,
+  "git": {
+    "initial_commits": 200,
+    "external_editor": "omarchy-launch-editor",
+    "show_commit_author": true,
+    "path_tree": true
+  },
+  "agents": {
+    "keep_tui": [
+      "claude",
+      "copilot",
+      "codex"
+    ],
+    "mcp": [
+      {
+        "name": "executor",
+        "enabled": true,
+        "transport": "http",
+        "url": "https://executor.fayi.network/mcp"
+      }
+    ],
+    "show_claude_thinking": false,
+    "summon_needs_attention": true,
+    "notify_turn_finished": true
+  },
+  "keybinds": {
+    "ctrl+,": "preferences",
+    "ctrl+1": "focus_files",
+    "ctrl+b": "toggle_sidebar",
+    "ctrl+digit_0": [],
+    "ctrl+k": "palette",
+    "ctrl+w": "close_pane",
+    "super+c": "copy",
+    "super+v": "paste"
+  },
+  "keymap": "ghostty",
+  "keymap_prefix": "ctrl+`",
+  "surface_fold_work": true,
+  "contrast": "Always"
+}
