@@ -46,6 +46,7 @@ viteplus = "latest"
 "npm:bb-app" = "latest"
 "npm:chrome-devtools-mcp" = "latest"
 "npm:defuddle" = "latest"
+"npm:pi-bolt" = { version = "latest", allow_builds = ["pi-bolt"], minimum_release_age = "1h", allow_low_downloads = true }
 
 [dotfiles]
 "~/.config/ghostty" = {}
