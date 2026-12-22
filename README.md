@@ -19,13 +19,21 @@ Machine setup for my Omarchy machines (FW13 and Forge), managed with
 
 ## New machine
 
+Install Omarchy as user `fayi`, set the hostname (`omarchy setup hostname`), run
+`omarchy update` and reboot. The repository is private, so sign in to GitHub first:
+
 ```sh
+sudo pacman -S --needed github-cli
+gh auth login --git-protocol https --web
 git clone https://github.com/fayimora/dotfiles.git ~/Code/dotfiles
 mise bootstrap --from https://github.com/fayimora/dotfiles.git \
   --from-dir ~/Code/dotfiles --config-dir .config/mise \
-  -E forge --save-env --dry-run
+  -E forge --save-env --force-dotfiles --dry-run
 # the same command without --dry-run applies it
 ```
+
+`--force-dotfiles` replaces the config files Omarchy just created. Use it for this
+first run only. Log out and back in when it finishes.
 
 Then, once:
 
