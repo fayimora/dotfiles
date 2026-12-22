@@ -15,6 +15,7 @@
 "pacman:7zip" = "latest"
 "pacman:clang" = "latest"
 "pacman:discord" = "latest"
+"pacman:fwupd" = "latest"
 "pacman:git-delta" = "latest"
 "pacman:github-cli" = "latest"
 "pacman:go-task" = "latest"

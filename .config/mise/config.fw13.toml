@@ -6,7 +6,6 @@
 "aur:framework-tool-tui" = "latest"
 "aur:fw-fanctrl-git" = "latest"
 "aur:hyprmon-bin" = "latest"
-"pacman:fwupd" = "latest"
 
 [bootstrap.files."/etc/systemd/system/wifi-suspend-fix.service"]
 source = "~/Code/dotfiles/etc/systemd/system/wifi-suspend-fix.service"
