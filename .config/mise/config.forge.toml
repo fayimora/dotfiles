@@ -1,4 +1,4 @@
-# Forge: desktop with two 4K monitors. The SSH server comes from
+# Forge: desktop with one 32-inch 4K monitor. The SSH server comes from
 # `omarchy setup security sshd`, run once.
 
 [bootstrap.packages]
