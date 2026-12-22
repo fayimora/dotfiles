@@ -5,7 +5,7 @@ Config, packages and services for my [Omarchy](https://omarchy.org) machines, ap
 | Machine | Hardware | Env set |
 | --- | --- | --- |
 | FW13 | Framework Laptop 13 | `fw13` |
-| Forge | Desktop with two 4K monitors | `forge` |
+| Forge | Desktop with a 32-inch 4K monitor | `forge` |
 
 ## Layout
 
@@ -37,14 +37,7 @@ These steps set up Forge. For FW13, replace `forge` with `fw13`.
    omarchy update
    ```
 
-3. Sign in to GitHub. This repository is private, so Git needs your login to clone it.
-
-   ```sh
-   sudo pacman -S --needed github-cli
-   gh auth login --git-protocol https --web
-   ```
-
-4. Clone the repository and preview the changes. On Forge, expect a warning that the `rasdaemon` unit is missing, because its package isn't installed yet.
+3. Clone the repository and preview the changes. On Forge, expect a warning that the `rasdaemon` unit is missing, because its package isn't installed yet.
 
    ```sh
    git clone https://github.com/fayimora/dotfiles.git ~/Code/dotfiles
@@ -56,9 +49,9 @@ These steps set up Forge. For FW13, replace `forge` with `fw13`.
 
    `--force-dotfiles` overwrites existing config files without a backup. On a new machine those are Omarchy's defaults. On a machine you already use, back up your config first.
 
-5. Run the same `mise bootstrap` command without `--dry-run`. If it stops with an error, fix the cause and run it again.
+4. Run the same `mise bootstrap` command without `--dry-run`. If it stops with an error, fix the cause and run it again.
 
-6. Log out and back in, then check that nothing is left to apply. The last line should show 0 to create, update or remove.
+5. Log out and back in, then check that nothing is left to apply. The last line should show 0 to create, update or remove.
 
    ```sh
    mise bootstrap plan
@@ -69,7 +62,8 @@ These steps set up Forge. For FW13, replace `forge` with `fw13`.
 mise doesn't manage these. Do each one once.
 
 1. Create `~/.gitconfig.user` with your name and email, and `~/.gitconfig-da` with your work identity.
-2. Set the default apps and make the top row send F-keys.
+2. Sign in to GitHub with `gh auth login --git-protocol https --web`, so you can push changes.
+3. Set the default apps and make the top row send F-keys.
 
    ```sh
    omarchy default terminal ghostty
@@ -77,11 +71,11 @@ mise doesn't manage these. Do each one once.
    omarchy-device-keyboard-toprow fnkeys
    ```
 
-3. Connect to Tailscale with `sudo tailscale up`.
-4. On Forge, run `omarchy setup security sshd`. On FW13, run `omarchy setup security fingerprint`.
-5. Install Tern and pair your devices.
-6. Open tmux and press prefix + I to install its plugins.
-7. Arrange the bar. Its layout isn't in this repository.
+4. Connect to Tailscale with `sudo tailscale up`.
+5. On Forge, run `omarchy setup security sshd`. On FW13, run `omarchy setup security fingerprint`.
+6. Install Tern and pair your devices.
+7. Open tmux and press prefix + I to install its plugins.
+8. Arrange the bar. Its layout isn't in this repository.
 
 ## Make changes
 
