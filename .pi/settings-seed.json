@@ -58,6 +58,26 @@
         "-extensions/pi-cachemire/index.ts",
         "+extensions/pi-contextimate/index.ts"
       ]
-    }
+    },
+    "npm:pi-annotate",
+    {
+      "source": "git:github.com/fayimora/pi-herdr-agents@tern",
+      "extensions": [
+        "+pi-extension/subagents/index.ts"
+      ],
+      "skills": [
+        "+skills/pi-herdr-agents/SKILL.md"
+      ]
+    },
+    {
+      "source": "npm:pi-herdr-roles",
+      "skills": [
+        "-skills/plan/SKILL.md"
+      ]
+    },
+    "git:github.com/Ghost-9/pi-tern"
+  ],
+  "extensions": [
+    "-extensions/quota-pause/index.ts"
   ]
 }

@@ -13,7 +13,8 @@ Machine setup for my Omarchy machines (FW13 and Forge), managed with
 - `.config/hypr/` holds shared Hyprland files. Each machine links its own
   `hosts/<machine>.lua` as `~/.config/hypr/host.lua`.
 - `.ssh/hosts/` holds each machine's `~/.ssh/config`.
-- `.pi/packages.json` is the starting set of pi packages for a new machine.
+- `.pi/settings-seed.json` is the starting set of pi packages for a new machine,
+  plus the extensions that start disabled.
   After that, use `pi install` and `pi remove` on each machine.
 
 ## New machine

@@ -55,5 +55,6 @@ viteplus = "latest"
 "~/.config/herdr/config.toml" = {}
 "~/.config/lazygit" = {}
 "~/.pi/agent" = { mode = "symlink-each" }
-# Starting pi packages for a new machine; ignored once pi has its own list.
-"~/.pi/agent/settings.json/packages" = { source = "~/Code/dotfiles/.pi/packages.json", merge = "missing" }
+# Starting pi packages and disabled extensions for a new machine. Each list is
+# ignored once pi has its own.
+"~/.pi/agent/settings.json/seed" = { source = "~/Code/dotfiles/.pi/settings-seed.json", merge = "missing" }
