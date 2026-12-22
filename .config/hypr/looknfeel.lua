@@ -13,10 +13,37 @@ hl.config({
 	},
 })
 
--- Keep the global default as dwindle, but use scrolling on workspaces 2 and 4.
-hl.workspace_rule({ workspace = "2", layout = "scrolling" })
-hl.workspace_rule({ workspace = "4", layout = "scrolling" })
-hl.workspace_rule({ workspace = "5", layout = "scrolling" })
+-- Apply the same visible workspace numbers on each monitor. Omarchy assigns
+-- each display its own block of IDs and handles floating as a workspace mode.
+require("default.hypr.workspace-modes")
+local layouts = { [2] = "scrolling", [4] = "scrolling", [5] = "scrolling", [7] = "floating" }
+local configured = {}
+
+local function configure_monitor(monitor)
+	if monitor.is_mirror then
+		return
+	end
+
+	local first = o.workspaces.workspace_id(monitor, 1)
+	if configured[first] then
+		return
+	end
+
+	for slot, mode in pairs(layouts) do
+		o.workspace_mode({ workspace = first + slot - 1, mode = mode })
+	end
+	configured[first] = true
+end
+
+local function apply_workspace_layouts()
+	for _, monitor in ipairs(hl.get_monitors()) do
+		configure_monitor(monitor)
+	end
+end
+
+apply_workspace_layouts()
+hl.on("hyprland.start", apply_workspace_layouts)
+hl.on("monitor.added", apply_workspace_layouts)
 
 -- https://wiki.hypr.land/Configuring/Basics/Variables/#decoration
 hl.config({
