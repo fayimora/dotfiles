@@ -113,6 +113,7 @@ enabled = true
 # the dictation default (superwhisper).
 "~/.config/omarchy/defaults/agent" = { mode = "copy", create_if_missing = true }
 "~/.config/omarchy/shell.toml" = {}
+"~/.config/starship.toml" = {}
 "~/.config/tern/settings.json" = {}
 # Superwhisper creates this file on first run, before bootstrap; mise owns only
 # the keys in the repo copy and leaves the rest to the app.
