@@ -1,5 +1,4 @@
 {
-  "theme": "System",
   "theme_dark": "omarchy",
   "theme_light": "omarchy",
   "copy_on_select": true,
@@ -12,8 +11,8 @@
   "reduce_motion": "off",
   "ripples": "full",
   "layout": "Studio",
-  "font_size": 14,
-  "ui_font_size": 14,
+  "font_size": 15,
+  "ui_font_size": 15,
   "font_family": "Maple Mono NF",
   "ui_font": "Maple Mono NF",
   "code_font": "Maple Mono NF",
@@ -27,6 +26,7 @@
   "prompt_style": "starship",
   "start_folder": "~/Code/",
   "new_blocks": "Ask",
+  "background_profiling": true,
   "snap_text": true,
   "frame_rate": "120",
   "frames_queued": 1,
@@ -37,10 +37,9 @@
     "path_tree": true
   },
   "agents": {
+    "auto_acp": true,
     "keep_tui": [
-      "claude",
-      "copilot",
-      "codex"
+      "copilot"
     ],
     "mcp": [
       {
@@ -51,6 +50,10 @@
       }
     ],
     "show_claude_thinking": false,
+    "own_tools": [
+      "codex",
+      "claude"
+    ],
     "summon_needs_attention": true,
     "notify_turn_finished": true
   },
@@ -66,6 +69,7 @@
   },
   "keymap": "ghostty",
   "keymap_prefix": "ctrl+`",
+  "theme": "System",
   "surface_fold_work": true,
   "contrast": "Always"
 }
