@@ -49,6 +49,15 @@ no_new_privileges = true
 restart = "on-failure"
 restart_sec = "30"
 
+[bootstrap.linux.systemd.units.opencode]
+description = "OpenCode shared background server"
+after = ["graphical-session-pre.target"]
+part_of = ["graphical-session.target"]
+exec_start = "/usr/bin/opencode serve --service"
+restart = "on-failure"
+restart_sec = "5s"
+wanted_by = ["graphical-session.target"]
+
 [dotfiles]
 "~/.config/hypr/host.lua" = { source = "~/Code/dotfiles/.config/hypr/hosts/forge.lua" }
 "~/.ssh/config" = { source = "~/Code/dotfiles/.ssh/hosts/forge.config" }
