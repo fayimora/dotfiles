@@ -118,6 +118,10 @@ enabled = true
 # Superwhisper creates this file on first run, before bootstrap; mise owns only
 # the keys in the repo copy and leaves the rest to the app.
 "~/.config/superwhisper/preferences.json/shared" = { merge = true }
+# Hex dictation, on trial. Install it with `omarchy install dictation hex`,
+# which also makes it the dictation default, then download the model with
+# `hex model install`. mise owns only the keys in the repo copy.
+"~/.local/share/hex/settings.json/shared" = { merge = true, permissions = "0600" }
 "~/.config/omarchy/themed/omp.json.tpl" = {}
 "~/.config/omarchy/hooks/theme-set.d/omp-tern" = {}
 "~/.config/omarchy/hooks/theme-set.d/10-owe-sync" = { source = "/usr/share/owe/10-owe-sync" }
