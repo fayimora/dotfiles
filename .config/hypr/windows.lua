@@ -7,6 +7,10 @@
 o.window("^brave-ticktick\\.com__-Default$", { workspace = "special:scratchpad silent" })
 o.window("^md\\.obsidian\\.Obsidian$", { workspace = "special:scratchpad silent" })
 
+-- Omarchy's terminal list lacks Tern. Without the tag, SUPER+C and SUPER+V send
+-- it plain CTRL+C and CTRL+V instead of the CTRL+SHIFT terminal shortcuts.
+o.window("so\\.stencil\\.tern", { tag = "+terminal" })
+
 -- Float Yazi, whether it runs as its own app or in a Ghostty window.
 o.window("org\\.omarchy\\.yazi", { tag = "+floating-window" })
 o.window({ class = "com\\.mitchellh\\.ghostty", title = "^Yazi:.*" }, { tag = "+floating-window" })
