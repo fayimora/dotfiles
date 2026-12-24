@@ -1,0 +1,37 @@
+#!/bin/bash
+set -euo pipefail
+
+inputs() {
+  pactl list short sources | awk '$2 !~ /\.monitor$/ {print $1, $2}'
+}
+case ${1:-} in
+  --list) inputs; exit ;;
+  --check) check=yes; shift ;;
+  *) check=no ;;
+esac
+if (( $# > 1 )) || [[ ${1:-} == -* ]]; then
+  echo 'Usage: mic-reset [--check] [source ID or name] | mic-reset --list' >&2
+  exit 2
+fi
+
+# Resolve once connected, then use the same source throughout the reset.
+for ((i=0; i<30; i++)); do
+  target=${1:-$(pactl get-default-source || true)}
+  mic=$(inputs | awk -v target="$target" '$1 == target || $2 == target {print $2}')
+  [[ -n $mic ]] && break
+  sleep 0.1
+done
+if [[ -z $mic ]]; then
+  echo 'Input unavailable. Run mic-reset --list to see connected inputs.' >&2
+  exit 1
+fi
+if [[ $check == yes ]]; then
+  echo "$mic"
+  exit 0
+fi
+trap 'pactl suspend-source "$mic" 0' EXIT
+pactl suspend-source "$mic" 1
+sleep 0.25
+pactl suspend-source "$mic" 0
+trap - EXIT
+echo "Resumed input: $mic"

@@ -89,6 +89,16 @@ mise doesn't manage these. Do each one once.
 
 9. Enable the other bar plugins you want with `omarchy plugin enable <id>`, then arrange the bar. `omarchy plugin list` shows the ids. The bar layout isn't in this repository.
 
+### USB microphone recovery on Forge
+
+The Forge bootstrap enables `mic-watch` at graphical login. After a USB switch, it resets a running USB input if its hardware frame counter stays at zero. It reads ALSA counters without recording audio.
+
+```sh
+journalctl --user -u dev.mise.mic-watch -b  # Check recovery attempts
+mic-reset                                  # Reset the default input manually
+mic-reset --list                           # List inputs for mic-reset <ID>
+```
+
 ## Make changes
 
 Edit the files in `~/Code/dotfiles`. To add a package, tool or new config file, add it to the matching file in `.config/mise/`, then preview and apply.

@@ -49,6 +49,15 @@ no_new_privileges = true
 restart = "on-failure"
 restart_sec = "30"
 
+[bootstrap.linux.systemd.units.mic-watch]
+description = "Recover USB microphone capture stuck at zero frames"
+after = ["pipewire-pulse.service"]
+part_of = ["graphical-session.target"]
+exec_start = "/usr/bin/python3 -I %h/.local/libexec/mic-watch.py"
+restart = "on-failure"
+restart_sec = "3s"
+wanted_by = ["graphical-session.target"]
+
 [bootstrap.linux.systemd.units.opencode]
 description = "OpenCode shared background server"
 after = ["graphical-session-pre.target"]
@@ -62,3 +71,4 @@ wanted_by = ["graphical-session.target"]
 "~/.config/hypr/host.lua" = { source = "~/Code/dotfiles/.config/hypr/hosts/forge.lua" }
 "~/.ssh/config" = { source = "~/Code/dotfiles/.ssh/hosts/forge.config" }
 "~/.local/libexec/forge-memory.py" = {}
+"~/.local/libexec/mic-watch.py" = {}
