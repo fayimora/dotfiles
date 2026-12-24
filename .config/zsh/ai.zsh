@@ -6,3 +6,5 @@ export PLANNOTATOR_INBOX_TOOL=1
 export GLIMPSE_BACKEND=chromium
 export FFF_ENABLE_HOME_SCAN=0
 
+# Pi: also copy via OSC 52, so selections in remote Tern tabs reach the local clipboard
+export PI_CLIPBOARD_OSC52=1
