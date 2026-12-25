@@ -52,8 +52,5 @@
       ]
     },
     "git:github.com/Ghost-9/pi-tern"
-  ],
-  "extensions": [
-    "-extensions/quota-pause/index.ts"
   ]
 }
