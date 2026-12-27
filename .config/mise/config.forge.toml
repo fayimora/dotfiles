@@ -67,6 +67,14 @@ restart = "on-failure"
 restart_sec = "5s"
 wanted_by = ["graphical-session.target"]
 
+[bootstrap.linux.systemd.units.plannotator-inbox]
+description = "Start Plannotator Inbox at login"
+type = "oneshot"
+remain_after_exit = true
+after = ["graphical-session-pre.target"]
+exec_start = "~/.local/bin/plannotator inbox --background"
+wanted_by = ["graphical-session.target"]
+
 [dotfiles]
 "~/.config/hypr/host.lua" = { source = "~/Code/dotfiles/.config/hypr/hosts/forge.lua" }
 "~/.ssh/config" = { source = "~/Code/dotfiles/.ssh/hosts/forge.config" }
