@@ -89,6 +89,20 @@ mise doesn't manage these. Do each one once.
 
 9. Enable the other bar plugins you want with `omarchy plugin enable <id>`, then arrange the bar. `omarchy plugin list` shows the ids. The bar layout isn't in this repository.
 
+### Pi Roam over Tailscale on Forge
+
+Install Pi Roam at `~/.local/bin/pi-roam` before applying Forge’s user units. The `dev.mise.pi-roam` unit starts Pi Roam’s supervisor. Enable lingering once with `sudo loginctl enable-linger "$USER"` to start it at boot without a desktop login. Check the running server with `pi-roam status`.
+
+After connecting Forge to Tailscale, run this once:
+
+```sh
+tailscale serve --bg --https=8799 http://127.0.0.1:8799
+```
+
+Add the HTTPS hostname and port printed by Tailscale (without `https://`) in Pi Roam’s **Public address** settings. Use **Sign in another device** to authorize a browser on the tailnet.
+
+Tailscale remembers the route across reboots. To remove only this route, run `tailscale serve --https=8799 off`.
+
 ### USB microphone recovery on Forge
 
 The Forge bootstrap enables `mic-watch` at graphical login. After a USB switch, it resets a running USB input if its hardware frame counter stays at zero. It reads ALSA counters without recording audio.

@@ -67,6 +67,15 @@ restart = "on-failure"
 restart_sec = "5s"
 wanted_by = ["graphical-session.target"]
 
+[bootstrap.linux.systemd.units.pi-roam]
+description = "Start Pi Roam and its supervisor"
+type = "oneshot"
+remain_after_exit = true
+# Keep the one-time owner link out of the journal.
+exec_start = """/usr/bin/sh -c 'exec %h/.local/bin/pi-roam start >/dev/null'"""
+exec_stop = "%h/.local/bin/pi-roam stop"
+wanted_by = ["default.target"]
+
 [bootstrap.linux.systemd.units.plannotator-inbox]
 description = "Start Plannotator Inbox at login"
 type = "oneshot"
